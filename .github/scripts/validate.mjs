@@ -310,13 +310,12 @@ export function validateZipBuffer(zipBuf) {
     }
 
     if (design) {
-      if (!isFiniteNumber(design.version)) {
-        designErrors.push('design.version 必须为有限数值');
+      // The app writes scene version 3: each position holds its models and pictures.
+      if (design.version !== 3) {
+        designErrors.push(`design.version 必须为 3（当前为 ${JSON.stringify(design.version)}），请用新版 Discratcher 重新导出`);
       }
-      for (const arrKey of ['positions', 'objects', 'images']) {
-        if (!Array.isArray(design[arrKey])) {
-          designErrors.push(`design.${arrKey} 必须为数组`);
-        }
+      if (!Array.isArray(design.positions)) {
+        designErrors.push('design.positions 必须为数组');
       }
       if (manifest && isLampMm(manifest.lampMm)) {
         if (!lampMmEqual(design.lampMm, manifest.lampMm)) {
@@ -343,24 +342,21 @@ export function validateZipBuffer(zipBuf) {
         }
       };
 
-      if (Array.isArray(design.objects)) {
-        design.objects.forEach((obj, i) => {
-          if (obj && typeof obj === 'object' && obj.path !== undefined && obj.path !== null) {
-            checkRefPath(obj.path, `objects[${i}].path`);
-          }
-        });
-      }
-      if (Array.isArray(design.images)) {
-        design.images.forEach((img, i) => {
-          if (img && typeof img === 'object' && img.path !== undefined && img.path !== null) {
-            checkRefPath(img.path, `images[${i}].path`);
-          }
-        });
-      }
       if (Array.isArray(design.positions)) {
         design.positions.forEach((pos, i) => {
-          if (!pos || typeof pos !== 'object' || !Array.isArray(pos.crops)) return;
-          pos.crops.forEach((crop, j) => {
+          if (!pos || typeof pos !== 'object') return;
+          if (!Array.isArray(pos.items)) {
+            designErrors.push(`positions[${i}].items 必须为数组`);
+          } else {
+            pos.items.forEach((item, j) => {
+              if (!item || typeof item !== 'object' || (item.kind !== 'model' && item.kind !== 'picture')) {
+                designErrors.push(`positions[${i}].items[${j}].kind 必须为 model 或 picture`);
+                return;
+              }
+              checkRefPath(item.path, `positions[${i}].items[${j}].path`);
+            });
+          }
+          (Array.isArray(pos.crops) ? pos.crops : []).forEach((crop, j) => {
             if (crop && typeof crop === 'object' && crop.kind === 'mask') {
               checkRefPath(crop.path, `positions[${i}].crops[${j}].path`);
             }

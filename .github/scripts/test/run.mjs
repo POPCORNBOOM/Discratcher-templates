@@ -144,7 +144,7 @@ function buildSamplePackageFiles(overrides = {}) {
   }
 
   const designObj = overrides.design ?? {
-    version: 1,
+    version: 3,
     lampMm,
     distanceMm,
     positions: [
@@ -154,18 +154,16 @@ function buildSamplePackageFiles(overrides = {}) {
           { kind: 'rect', x: 0, y: 0, w: 10, h: 10 },
           { kind: 'mask', path: 'assets/mask.png' },
         ],
+        items: [
+          { kind: 'model', id: 'o1', path: 'assets/model.glb' },
+          { kind: 'model', id: 'o2', path: 'assets/frame.obj' },
+          { kind: 'model', id: 'o3', path: 'assets/scene.gltf' },
+          { kind: 'picture', id: 'i1', path: 'assets/bg.png' },
+          { kind: 'picture', id: 'i2', path: 'assets/photo.jpg' },
+          { kind: 'picture', id: 'i3', path: 'assets/sticker.webp' },
+          { kind: 'picture', id: 'i4', path: 'assets/icon.bmp' },
+        ],
       },
-    ],
-    objects: [
-      { id: 'o1', path: 'assets/model.glb' },
-      { id: 'o2', path: 'assets/frame.obj' },
-      { id: 'o3', path: 'assets/scene.gltf' },
-    ],
-    images: [
-      { id: 'i1', path: 'assets/bg.png' },
-      { id: 'i2', path: 'assets/photo.jpg' },
-      { id: 'i3', path: 'assets/sticker.webp' },
-      { id: 'i4', path: 'assets/icon.bmp' },
     ],
   };
 
@@ -243,6 +241,15 @@ try {
   test('validator accepts a package exported by the app', () => {
     const res = validateZipFile(path.join(SCRIPTS_DIR, 'test', 'fixtures', 'app-export.zip'));
     assert.equal(res.ok, true, `Expected valid, got errors: ${res.errors.join('; ')}`);
+  });
+
+  test('validator rejects a design in the format before positions held their items', () => {
+    const zipPath = path.join(workRoot, 'old-format.zip');
+    const files = buildSamplePackageFiles({ design: { version: 2, lampMm: [120, 80, 10], distanceMm: 350, positions: [{ id: 'p1', crops: [] }], objects: [], images: [] } });
+    writeZipWithCli(workRoot, files, zipPath);
+    const res = validateZipFile(zipPath);
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => e.includes('design.version 必须为 3')), res.errors.join('; '));
   });
 
   // 2. Bad SHA-256.
@@ -468,7 +475,7 @@ try {
     // Commit template 12 (v2).
     const t12Dir = path.join(fixtureRepo, 'templates', '12');
     fs.mkdirSync(path.join(t12Dir, 'assets'), { recursive: true });
-    const t12Design = Buffer.from('{"version":1,"lampMm":[100,60,10],"distanceMm":350,"positions":[],"objects":[],"images":[]}\n');
+    const t12Design = Buffer.from('{"version":3,"lampMm":[100,60,10],"distanceMm":350,"positions":[]}\n');
     const t12Asset = makeMinimalPng(16, 16);
     const t12Thumb = makeMinimalPng(128, 128);
     fs.writeFileSync(path.join(t12Dir, 'design.json'), t12Design);
