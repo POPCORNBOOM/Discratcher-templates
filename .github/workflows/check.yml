@@ -1,0 +1,33 @@
+name: Check Template Submission
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-issue-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'template') ||
+      startsWith(github.event.issue.title, '[模板]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate submission
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/check-submission.mjs

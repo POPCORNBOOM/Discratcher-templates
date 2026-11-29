@@ -1,0 +1,44 @@
+name: Publish Approved Template
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: templates-publish-dist
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Publish template to main
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/publish-submission.mjs
+
+  dist:
+    needs: publish
+    if: needs.publish.outputs.published == 'true'
+    uses: ./.github/workflows/dist.yml
+    permissions:
+      contents: write
