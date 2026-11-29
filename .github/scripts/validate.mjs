@@ -333,10 +333,7 @@ export function validateZipBuffer(zipBuf) {
         designErrors.push('design.distanceMm 必须为有限数值');
       }
 
-      // Models built into the app (such as `builtin:star`) are not in the package.
-      const BUILTIN_MODELS = new Set(['builtin:star']);
-      const checkRefPath = (refPath, label, builtinOk = false) => {
-        if (builtinOk && BUILTIN_MODELS.has(refPath)) return;
+      const checkRefPath = (refPath, label) => {
         if (typeof refPath !== 'string' || !isSafeRelativePath(refPath, false) || !refPath.startsWith('assets/')) {
           designErrors.push(`${label} 路径无效: ${JSON.stringify(refPath)}`);
           return;
@@ -349,7 +346,7 @@ export function validateZipBuffer(zipBuf) {
       if (Array.isArray(design.objects)) {
         design.objects.forEach((obj, i) => {
           if (obj && typeof obj === 'object' && obj.path !== undefined && obj.path !== null) {
-            checkRefPath(obj.path, `objects[${i}].path`, true);
+            checkRefPath(obj.path, `objects[${i}].path`);
           }
         });
       }

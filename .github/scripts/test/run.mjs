@@ -239,7 +239,7 @@ try {
     assert.equal(parsed.ok, true);
   });
 
-  // A package written by the app itself (Discratcher's `community::export`), built-in star model included.
+  // A package written by the app itself (Discratcher's `community::export`).
   test('validator accepts a package exported by the app', () => {
     const res = validateZipFile(path.join(SCRIPTS_DIR, 'test', 'fixtures', 'app-export.zip'));
     assert.equal(res.ok, true, `Expected valid, got errors: ${res.errors.join('; ')}`);
