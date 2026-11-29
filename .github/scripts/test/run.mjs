@@ -239,6 +239,12 @@ try {
     assert.equal(parsed.ok, true);
   });
 
+  // A package written by the app itself (Discratcher's `community::export`), built-in star model included.
+  test('validator accepts a package exported by the app', () => {
+    const res = validateZipFile(path.join(SCRIPTS_DIR, 'test', 'fixtures', 'app-export.zip'));
+    assert.equal(res.ok, true, `Expected valid, got errors: ${res.errors.join('; ')}`);
+  });
+
   // 2. Bad SHA-256.
   test('validator rejects mismatched sha256', () => {
     const zipPath = path.join(workRoot, 'bad-sha.zip');
