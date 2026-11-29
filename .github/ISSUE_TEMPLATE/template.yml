@@ -1,0 +1,57 @@
+name: 投稿模板
+description: 向 Discratcher 社区模板库提交你制作的设计模板
+title: "[模板] "
+labels:
+  - template
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 模板名称
+      description: 1 至 60 个字符
+      placeholder: 例如：古典星盘
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 说明
+      description: 简要介绍模板风格、适用场景或制作说明（可选）
+      placeholder: 模板简介与使用说明
+    validations:
+      required: false
+
+  - type: input
+    id: display_name
+    attributes:
+      label: 署名
+      description: 留空则显示你的 GitHub 用户名
+      placeholder: 可选昵称
+    validations:
+      required: false
+
+  - type: upload
+    id: package
+    attributes:
+      label: 模板文件
+      description: 请拖入或选择从 Discratcher 导出的 .zip 模板包（总大小不超过 20 MiB）
+    validations:
+      required: true
+      accept: ".zip"
+
+  - type: checkboxes
+    id: license
+    attributes:
+      label: 版权与授权确认
+      options:
+        - label: 我确认图片和模型是我本人创作，或我有权以 CC BY 4.0 发布
+          required: true
+
+  - type: checkboxes
+    id: anonymous
+    attributes:
+      label: 提交作者设置
+      options:
+        - label: 不要用我的 GitHub 账户作为提交作者
+          required: false
