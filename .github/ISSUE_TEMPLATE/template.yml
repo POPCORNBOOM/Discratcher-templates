@@ -43,9 +43,9 @@ body:
   - type: checkboxes
     id: license
     attributes:
-      label: 版权与授权确认
+      label: 版权与授权
       options:
-        - label: 我确认图片和模型是我本人创作，或我有权以 CC BY 4.0 发布
+        - label: 图片和模型是我自己做的，或我有权分享（以 CC BY 4.0 发布）
           required: true
 
   - type: checkboxes
