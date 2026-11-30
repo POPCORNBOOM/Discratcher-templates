@@ -2,6 +2,11 @@ name: Build Dist Index
 
 on:
   workflow_call:
+    inputs:
+      # Only a caller sets it: in a called workflow, github.event_name is the caller's event.
+      called:
+        type: boolean
+        default: true
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,7 +18,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: ${{ github.event_name == 'workflow_call' && format('dist-call-{0}', github.run_id) || 'templates-publish-dist' }}
+  # Called from publish.yml, which already holds templates-publish-dist: asking for it again
+  # would wait on itself.
+  group: ${{ inputs.called && format('dist-call-{0}', github.run_id) || 'templates-publish-dist' }}
   cancel-in-progress: false
 
 jobs:
