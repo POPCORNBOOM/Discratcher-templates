@@ -1,0 +1,22 @@
+{
+  "id": "1",
+  "version": 1,
+  "name": "四季",
+  "description": "彩图，四分视图，顶光源",
+  "author": {
+    "login": "POPCORNBOOM",
+    "id": 47022281,
+    "name": null
+  },
+  "license": "CC-BY-4.0",
+  "issue": 1,
+  "lampMm": [
+    0,
+    150,
+    400
+  ],
+  "distanceMm": 350,
+  "createdAt": "2026-11-30T17:04:57.956Z",
+  "updatedAt": "2026-11-30T17:04:57.956Z",
+  "zipSha256": "5fb821fb01fd8e51fc791e112aa706067808cd29139ae588fc9f31e2338122d3"
+}

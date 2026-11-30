@@ -1,0 +1,84 @@
+{
+  "version": 3,
+  "positions": [
+    {
+      "id": "obj-mx3i8duc-l3ag1",
+      "name": "",
+      "phiDeg": 0.0,
+      "crops": [
+        {
+          "kind": "sector",
+          "id": "crop-mx3i8xmh-k94yh",
+          "name": "",
+          "visible": true,
+          "mode": "add",
+          "deg": 45.0,
+          "side": "up",
+          "offsetDeg": -90.0
+        }
+      ],
+      "items": []
+    },
+    {
+      "id": "obj-mx3ig3gc-d7l5y",
+      "name": "",
+      "phiDeg": 90.0,
+      "crops": [
+        {
+          "kind": "sector",
+          "id": "crop-mx3ig3gc-uxzq0",
+          "name": "",
+          "visible": true,
+          "mode": "add",
+          "deg": 45.0,
+          "side": "up",
+          "offsetDeg": -90.0
+        }
+      ],
+      "items": []
+    },
+    {
+      "id": "obj-mx3ig71g-3w2iw",
+      "name": "",
+      "phiDeg": 180.0,
+      "crops": [
+        {
+          "kind": "sector",
+          "id": "crop-mx3ig71h-ax6sy",
+          "name": "",
+          "visible": true,
+          "mode": "add",
+          "deg": 45.0,
+          "side": "up",
+          "offsetDeg": -90.0
+        }
+      ],
+      "items": []
+    },
+    {
+      "id": "obj-mx3iha2c-0ligk",
+      "name": "",
+      "phiDeg": 270.0,
+      "crops": [
+        {
+          "kind": "sector",
+          "id": "crop-mx3iha2c-djdfo",
+          "name": "",
+          "visible": true,
+          "mode": "add",
+          "deg": 45.0,
+          "side": "up",
+          "offsetDeg": -90.0
+        }
+      ],
+      "items": []
+    }
+  ],
+  "lampMm": [
+    0.0,
+    150.0,
+    400.0
+  ],
+  "distanceMm": 350.0,
+  "description": "彩图，四分视图，顶光源"
+}
