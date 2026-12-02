@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "updatedAt": "2026-12-02T07:52:33.461Z",
+  "blocked": [],
+  "templates": [
+    {
+      "id": "1",
+      "version": 1,
+      "rev": "dcd1afac75023943c8a75f949a617cb1fa10fc63",
+      "name": "四季",
+      "description": "彩图，四分视图，顶光源",
+      "author": {
+        "login": "POPCORNBOOM",
+        "id": 47022281,
+        "name": null
+      },
+      "lampMm": [
+        0,
+        150,
+        400
+      ],
+      "distanceMm": 350,
+      "thumb": "thumbs/1-1.png",
+      "size": 1638,
+      "files": [
+        {
+          "path": "design.json",
+          "size": 1638,
+          "sha256": "6266cb6d037481849236e66b48662216dd46c6241f4c2abfab8e3240d7be26e0"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "issue": 1,
+      "createdAt": "2026-11-30T17:04:57.956Z",
+      "updatedAt": "2026-11-30T17:04:57.956Z"
+    },
+    {
+      "id": "2",
+      "version": 1,
+      "rev": "c600d809c0f33235e0a1876b2d12ae22a74a1fa4",
+      "name": "颜色测试色环",
+      "description": "采用顶光源，最佳颜色区域为左右两扇区",
+      "author": {
+        "login": "POPCORNBOOM",
+        "id": 47022281,
+        "name": null
+      },
+      "lampMm": [
+        0,
+        150,
+        400
+      ],
+      "distanceMm": 350,
+      "thumb": "thumbs/2-1.png",
+      "size": 191094,
+      "files": [
+        {
+          "path": "design.json",
+          "size": 1024,
+          "sha256": "88539db5dab1080c9ae51d1cbe2ffbf9f3b2de1f67e74df4de0a1a9ff9fbf641"
+        },
+        {
+          "path": "assets/颜色测试色环.png",
+          "size": 190070,
+          "sha256": "11b35b65804a0d57fe1b16096e5fadf6c7e38ebea31e528a2c42be4981ddacfe"
+        }
+      ],
+      "license": "CC-BY-4.0",
+      "issue": 2,
+      "createdAt": "2026-12-02T07:52:17.342Z",
+      "updatedAt": "2026-12-02T07:52:17.342Z"
+    }
+  ]
+}
