@@ -1,0 +1,22 @@
+{
+  "id": "2",
+  "version": 1,
+  "name": "颜色测试色环",
+  "description": "采用顶光源，最佳颜色区域为左右两扇区",
+  "author": {
+    "login": "POPCORNBOOM",
+    "id": 47022281,
+    "name": null
+  },
+  "license": "CC-BY-4.0",
+  "issue": 2,
+  "lampMm": [
+    0,
+    150,
+    400
+  ],
+  "distanceMm": 350,
+  "createdAt": "2026-12-02T07:52:17.342Z",
+  "updatedAt": "2026-12-02T07:52:17.342Z",
+  "zipSha256": "bfed373d784e5ed753bf6757f7cc465675eb494cab56afee79c029a028e06a36"
+}

@@ -1,0 +1,45 @@
+{
+  "version": 3,
+  "positions": [
+    {
+      "id": "obj-mx5tql9b-0h88m",
+      "name": "",
+      "phiDeg": 0.0,
+      "crops": [],
+      "spin": true,
+      "items": [
+        {
+          "kind": "picture",
+          "id": "83bafb33-83fb-4e96-a7a8-623208d0dd4b",
+          "name": "颜色测试色环.png",
+          "width": 1024,
+          "height": 1024,
+          "colour": true,
+          "path": "assets/颜色测试色环.png",
+          "x": 0.0,
+          "y": 0.0,
+          "size": 1.128,
+          "rotationDeg": -90.0,
+          "invert": false,
+          "contrast": 0.0,
+          "brightness": 0.0,
+          "pixelated": false,
+          "repeat": false,
+          "repeatDensity": 100.0,
+          "repeatAngle": 0.0,
+          "repeatStagger": 0.0,
+          "stretchX": 1.0,
+          "stretchY": 1.0,
+          "ring": false
+        }
+      ]
+    }
+  ],
+  "lampMm": [
+    0.0,
+    150.0,
+    400.0
+  ],
+  "distanceMm": 350.0,
+  "description": "采用顶光源，最佳颜色区域为左右两扇区"
+}
